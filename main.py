@@ -178,7 +178,10 @@ class Instrument:
         num_spins = self.model.N
 
         def noisify(x: float) -> float:
-            return x + random.random() * self.noise
+            a = -1
+            b = 1
+            r = (b - a) * random.random() + a
+            return x + r * self.noise
 
         def _step():
             yield self.model
